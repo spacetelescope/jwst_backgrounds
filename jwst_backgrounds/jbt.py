@@ -413,15 +413,21 @@ def get_background(ra, dec, wavelength, thresh=1.1, plot_background=True, plot_b
         background (source shot noise, detector noise, etc.).
     plot_background: bool
         whether to plot the background spectrum (and its components) for this day.
-    thisday: int
-        calendar day to use for plot_spec.  If not given, will use the average of visible calendar days.
-    plot_days: bool
-        whether to show the plot of background at wavelength_input versus calendar days
+    plot_bathtub: bool
+        Whether to plot the background at the requested wavelength versus calendar day.
+    thisday: int, optional
+        Calendar day for the background spectrum. If omitted or unavailable,
+        the middle entry in the list of observable days is used.
     showsubbkgs: bool
-        whether to show the components of the background in the bathtub plot.
+        Whether to show the components of the background in the bathtub plot.
+    write_background: bool
+        Whether to write the spectrum for the selected day to background_file.
     write_bathtub: bool
-        whether to print the background levels that are plotted in plot_days to an output file
-    outfile:     output filename
+        Whether to write the background versus calendar day to bathtub_file.
+    background_file: str
+        Output filename for the spectrum (default: 'background.txt').
+    bathtub_file: str
+        Output filename for the daily background (default: 'background_versus_day.txt').
 
     """
 
